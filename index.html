@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeakQuest 3D - Mountain Adventure</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background: #07152b;
+            color: white;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        #hud {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 5;
+            background: rgba(8, 20, 42, 0.82);
+            padding: 18px 22px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 14px;
+            min-width: 220px;
+            backdrop-filter: blur(10px);
+        }
+
+        #hud h1 {
+            color: #ffd36a;
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        #hud p {
+            font-size: 14px;
+            margin-top: 7px;
+            color: #dce8ff;
+        }
+
+        #message {
+            position: absolute;
+            top: 22px;
+            right: 22px;
+            padding: 13px 20px;
+            background: rgba(8, 20, 42, 0.85);
+            border-radius: 12px;
+            color: #ffd36a;
+            z-index: 5;
+        }
+
+        #instructions {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(8, 20, 42, 0.85);
+            padding: 14px 22px;
+            border-radius: 12px;
+            text-align: center;
+            width: max-content;
+            max-width: 90%;
+            font-size: 13px;
+            line-height: 1.8;
+            z-index: 5;
+        }
+
+        #winMessage {
+            display: none;
+            position: absolute;
+            inset: 0;
+            z-index: 10;
+            background: rgba(3, 10, 25, 0.88);
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        #winMessage div {
+            padding: 35px;
+        }
+
+        #winMessage h2 {
+            color: #ffd36a;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        #winMessage button {
+            padding: 12px 25px;
+            margin-top: 20px;
+            background: #e9ad43;
+            color: #17213a;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <div id="hud">
+        <h1>🏔️ PeakQuest 3D</h1>
+        <p>⛃ Coins: <span id="coinCount">0</span> / 10</p>
+        <p>🏆 Goal: Collect 10 coins</p>
+        <p>📍 Location: Mountain Island</p>
+    </div>
+
+    <div id="message">Explore the mountain world!</div>
+
+    <div id="instructions">
+        <b>CONTROLS</b><br>
+        W / ↑ = Move Forward &nbsp; S / ↓ = Move Backward<br>
+        A / ← = Move Left &nbsp; D / → = Move Right<br>
+        SPACE = Jump
+    </div>
+
+    <div id="winMessage">
+        <div>
+            <h2>🏆 Adventure Completed!</h2>
+            <p>You collected all 10 golden coins!</p>
+            <p>Congratulations, Mountain Explorer!</p>
+            <button onclick="location.reload()">Play Again</button>
+        </div>
+    </div>
+
+    <script type="module" src="./game.js"></script>
+</body>
+</html>
+X
